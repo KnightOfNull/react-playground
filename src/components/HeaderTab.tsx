@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
+import { useRef, useEffect } from "react";
 
 interface HeaderTabProps {
     searchTerm: string, 
@@ -15,6 +16,11 @@ interface HeaderTabProps {
 }
 
 export function HeaderTab({ searchTerm, setSearchTerm }: HeaderTabProps) {
+  const inputRef = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    inputRef.current?.focus()
+  }, [])
+
   return (
     <header className="bg-white">
       <div className="flex items-center justify-between px-35 py-2 bg-slate-100">
@@ -55,13 +61,18 @@ export function HeaderTab({ searchTerm, setSearchTerm }: HeaderTabProps) {
             placeholder="Search products, brands and categories"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
+            ref={inputRef}
             className="pl-8 py-5 bg-slate-100 text-sm max-w-2xl w-2xl rounded-full"
           />
           <div className="absolute top-2.5 left-2">
             <Search className="w-5 h-5" strokeWidth={3} />
           </div>
 
-          <Button className="rounded-4xl py-5 px-3 bg-amber-600 hover:bg-amber-600 cursor-pointer  absolute right-0">
+          <Button onClick={() => (
+            searchTerm.length === 0 ? 
+            inputRef.current?.focus() :
+            console.log('Search for:' + searchTerm)
+          )} className="rounded-4xl py-5 px-3 bg-amber-600 hover:bg-amber-600 cursor-pointer  absolute right-0">
             Search
           </Button>
         </div>
